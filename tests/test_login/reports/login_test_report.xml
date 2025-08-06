@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="25.451" timestamp="2025-08-06T01:52:50.851993-04:00" hostname="arsh-jfktec120"><testcase classname="tests.test_login.test_login.TestLoginHU01" name="test_login_exitoso" time="7.632"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_login.TestLoginHU01 object at 0x000001DED6B4BED0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="cae54a6fcb01e1701d1991ac1a51277d")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001DED66449A0&gt;
+
+    def test_login_exitoso(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Login exitoso con credenciales válidas
+        """
+&gt;       print("#x1F680 HU-01 Test: Login exitoso")
+
+tests\test_login\test_login.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001DED2E04AD0&gt;
+input = '#x1F680 HU-01 Test: Login exitoso', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_login.test_login.TestLoginHU01" name="test_login_credenciales_incorrectas" time="9.131"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_login.TestLoginHU01 object at 0x000001DED6BF4690&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="c173fb02c9aefd23131e7dba6db4cc9f")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001DED6C4FB00&gt;
+
+    def test_login_credenciales_incorrectas(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA NEGATIVA: Login con credenciales incorrectas
+        """
+&gt;       print("#x1F680 HU-01 Test: Login con credenciales incorrectas")
+
+tests\test_login\test_login.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001DED2E04AD0&gt;
+input = '#x1F680 HU-01 Test: Login con credenciales incorrectas', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_login.test_login.TestLoginHU01" name="test_login_campos_vacios" time="4.159"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_login.TestLoginHU01 object at 0x000001DED6BD09D0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="dee37e56ec0feac7474d62e36a636d53")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001DED6C4FE20&gt;
+
+    def test_login_campos_vacios(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA DE LÍMITES: Login con campos vacíos
+        """
+&gt;       print("#x1F680 HU-01 Test: Login con campos vacíos")
+
+tests\test_login\test_login.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001DED2E04AD0&gt;
+input = '#x1F680 HU-01 Test: Login con campos vacíos', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase></testsuite></testsuites>

@@ -285,7 +285,8 @@ def eliminar_proveedor(id):
 # Crear tablas si no existen y verificar conexión
 with app.app_context():
     try:
-        db.session.execute('SELECT 1')
+        from sqlalchemy import text
+        db.session.execute(text('SELECT 1'))
         print("✅ Conexión exitosa a SQL Server")
         db.create_all()
         

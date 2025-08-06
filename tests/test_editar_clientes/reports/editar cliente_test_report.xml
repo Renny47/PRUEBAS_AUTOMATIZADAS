@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="30.758" timestamp="2025-08-06T01:44:12.515620-04:00" hostname="arsh-jfktec120"><testcase classname="tests.test_editar_clientes.test_editar_clientes.TestEditarClientesHU04" name="test_login_antes_editar_cliente" time="11.229"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_editar_clientes.TestEditarClientesHU04 object at 0x000001E69DEEBD90&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="c7333c1b2cf0232497d83c31cbec7b4e")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001E69D8E49A0&gt;
+
+    def test_login_antes_editar_cliente(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F510 PRERREQUISITO: Login como administrador
+        """
+&gt;       print("#x1F680 HU-04 Prerrequisito: Login como administrador")
+
+tests\test_editar_clientes\test_editar_clientes.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001E69A164AD0&gt;
+input = '#x1F680 HU-04 Prerrequisito: Login como administrador', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_editar_clientes.test_editar_clientes.TestEditarClientesHU04" name="test_editar_cliente_exitoso" time="7.754"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_editar_clientes.TestEditarClientesHU04 object at 0x000001E69DFA0550&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="f1bf4f6dce3e57bcce84907609f80980")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001E69DFD49A0&gt;
+
+    def test_editar_cliente_exitoso(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Editar cliente exitoso
+        """
+&gt;       print("#x1F680 HU-04 Test: Editar cliente exitoso")
+
+tests\test_editar_clientes\test_editar_clientes.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001E69A164AD0&gt;
+input = '#x1F680 HU-04 Test: Editar cliente exitoso', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_editar_clientes.test_editar_clientes.TestEditarClientesHU04" name="test_editar_cliente_campos_vacios" time="3.141"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_editar_clientes.TestEditarClientesHU04 object at 0x000001E69DF5CB00&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="5f2895cc00f53f57dca9ebff819b8ac6")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001E69DFD4860&gt;
+
+    def test_editar_cliente_campos_vacios(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA DE LÍMITES: Editar cliente con campos vacíos
+        """
+&gt;       print("#x1F680 HU-04 Test: Editar cliente con campos vacíos")
+
+tests\test_editar_clientes\test_editar_clientes.py:158: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001E69A164AD0&gt;
+input = '#x1F680 HU-04 Test: Editar cliente con campos vacíos', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase></testsuite></testsuites>

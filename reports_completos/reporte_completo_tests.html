@@ -1,0 +1,52 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Reporte Completo - Sistema de Gestión</title>
+        <meta charset="UTF-8">
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .header { background: #2c3e50; color: white; padding: 20px; border-radius: 5px; }
+            .suite { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+            .suite h3 { color: #2c3e50; margin-top: 0; }
+            .success { border-left: 5px solid #27ae60; }
+            .warning { border-left: 5px solid #f39c12; }
+            .error { border-left: 5px solid #e74c3c; }
+            .timestamp { color: #7f8c8d; font-size: 0.9em; }
+            .captures { margin-top: 10px; }
+            .capture-item { display: inline-block; margin: 5px; }
+            .capture-item img { max-width: 200px; border: 1px solid #ddd; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>🚀 Reporte Completo de Tests - Sistema de Gestión</h1>
+            <p class="timestamp">Generado el: 2025-08-06 01:27:32</p>
+        </div>
+    
+                <div class="suite success">
+                    <h3>✅ Login</h3>
+                    <p><strong>Reporte:</strong> <a href="tests/test_login/reports/login_test_report.html" target="_blank">Ver reporte completo</a></p>
+                </div>
+                <div class="suite success">
+                    <h3>✅ Registro</h3>
+                    <p><strong>Reporte:</strong> <a href="tests/test_registro/reports/registro_test_report.html" target="_blank">Ver reporte completo</a></p>
+                </div>
+            <div class="suite error">
+                <h3>❌ Crear Cliente</h3>
+                <p>Reporte no encontrado: tests/test_clientes/reports/clientes_test_report.html</p>
+            </div>
+            
+            <div class="suite error">
+                <h3>❌ Editar Cliente</h3>
+                <p>Reporte no encontrado: tests/test_editar_clientes/reports/editar_clientes_test_report.html</p>
+            </div>
+            
+            <div class="suite error">
+                <h3>❌ Eliminar Proveedor</h3>
+                <p>Reporte no encontrado: tests/test_proveedores/reports/proveedores_test_report.html</p>
+            </div>
+            
+    </body>
+    </html>
+    

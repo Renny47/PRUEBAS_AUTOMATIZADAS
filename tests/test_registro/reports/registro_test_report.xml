@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="23.326" timestamp="2025-08-06T01:51:46.420250-04:00" hostname="arsh-jfktec120"><testcase classname="tests.test_registro.test_registro.TestRegistroHU02" name="test_registro_exitoso" time="7.120"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_registro.TestRegistroHU02 object at 0x000001A1F00A42D0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="660845ab6cde9fc95452252a2fef66ba")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001A1EFA949A0&gt;
+
+    def test_registro_exitoso(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Registro exitoso con datos válidos
+        """
+&gt;       print("#x1F680 HU-02 Test: Registro exitoso")
+
+tests\test_registro\test_registro.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001A1EC294AD0&gt;
+input = '#x1F680 HU-02 Test: Registro exitoso', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_registro.test_registro.TestRegistroHU02" name="test_registro_usuario_existente" time="8.388"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_registro.TestRegistroHU02 object at 0x000001A1F00A47D0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="d2902cccebc870ef1f0bc2df51df29fa")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001A1F00FF9C0&gt;
+
+    def test_registro_usuario_existente(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA NEGATIVA: Registro con usuario existente
+        """
+&gt;       print("#x1F680 HU-02 Test: Registro con usuario existente")
+
+tests\test_registro\test_registro.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001A1EC294AD0&gt;
+input = '#x1F680 HU-02 Test: Registro con usuario existente', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_registro.test_registro.TestRegistroHU02" name="test_registro_contraseñas_no_coinciden" time="2.268"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_registro.TestRegistroHU02 object at 0x000001A1F0080770&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="3a02919e1b0080f89691b5f4c84c7af6")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000001A1F00FFEC0&gt;
+
+    def test_registro_contraseñas_no_coinciden(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA DE LÍMITES: Registro con contraseñas que no coinciden
+        """
+&gt;       print("#x1F680 HU-02 Test: Registro con contraseñas no coinciden")
+
+tests\test_registro\test_registro.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000001A1EC294AD0&gt;
+input = '#x1F680 HU-02 Test: Registro con contraseñas no coinciden', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase></testsuite></testsuites>

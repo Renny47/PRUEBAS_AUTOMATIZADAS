@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="61.077" timestamp="2025-08-06T00:40:53.634359-04:00" hostname="arsh-jfktec120"><testcase classname="tests.test_login.test_login.TestLoginHU01" name="test_login_exitoso" time="40.949" /><testcase time="4.601" /></testsuite></testsuites>

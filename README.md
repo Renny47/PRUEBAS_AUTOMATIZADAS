@@ -37,10 +37,9 @@ Un sistema web completo para la gestión de clientes, categorías y proveedores 
 ### Instalación de Dependencias
 
 ```bash
-# Usando uv (recomendado)
+
 uv sync
 
-# O usando pip
 pip install -r requirements.txt
 ```
 
@@ -58,7 +57,7 @@ Edita las siguientes líneas en `app.py` según tu configuración:
 ```python
 params = urllib.parse.quote_plus(
     "DRIVER={ODBC Driver 17 for SQL Server};"
-    "SERVER=TU_SERVIDOR\\SQLEXPRESS;"  # Cambia por tu servidor
+    "SERVER=TU_SERVIDOR\\SQLEXPRESS;" 
     "DATABASE=SistemaGestion;"
     "Trusted_Connection=yes;"
     "TrustServerCertificate=yes;"
@@ -68,10 +67,10 @@ params = urllib.parse.quote_plus(
 ## 🚀 Ejecución
 
 ```bash
-# Ejecutar con Python
+
 python app.py
 
-# O usando el archivo main
+
 python main.py
 ```
 

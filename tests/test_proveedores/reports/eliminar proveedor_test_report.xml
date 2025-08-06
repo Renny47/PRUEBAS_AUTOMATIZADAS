@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="35.556" timestamp="2025-08-06T01:26:55.140994-04:00" hostname="arsh-jfktec120"><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_login_antes_eliminar_proveedor" time="4.600"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F9D82D0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="00b0100c51267326b23fdb30a16d91d5")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545F4349A0&gt;
+
+    def test_login_antes_eliminar_proveedor(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F510 PRERREQUISITO: Login como administrador
+        """
+&gt;       print("#x1F680 HU-05 Prerrequisito: Login como administrador")
+
+tests\test_proveedores\test_proveedores.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Prerrequisito: Login como administrador', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_eliminar_proveedor_exitoso" time="4.656"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F9D87D0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="51ee78e57cd13889c64201737266f55e")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545FA1FCE0&gt;
+
+    def test_eliminar_proveedor_exitoso(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Eliminar proveedor exitoso
+        """
+&gt;       print("#x1F680 HU-05 Test: Eliminar proveedor exitoso")
+
+tests\test_proveedores\test_proveedores.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Test: Eliminar proveedor exitoso', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_eliminar_proveedor_cancelar" time="5.568"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F99C8A0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="7c706203ec853af75f7c0154ab0f22b1")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545FA540E0&gt;
+
+    def test_eliminar_proveedor_cancelar(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Cancelar eliminación de proveedor
+        """
+&gt;       print("#x1F680 HU-05 Test: Cancelar eliminación de proveedor")
+
+tests\test_proveedores\test_proveedores.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Test: Cancelar eliminación de proveedor', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_eliminar_proveedor_no_encontrado" time="5.127"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F99CB00&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="1d83d7becc7a4b7a82c0932b1526cf8e")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545FA54680&gt;
+
+    def test_eliminar_proveedor_no_encontrado(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA NEGATIVA: Intentar eliminar proveedor que no existe
+        """
+&gt;       print("#x1F680 HU-05 Test: Eliminar proveedor no encontrado")
+
+tests\test_proveedores\test_proveedores.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Test: Eliminar proveedor no encontrado', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_eliminar_proveedor_confirmacion_dialogo" time="4.608"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F9DCEF0&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="24ee6ea7d0841c8f372545ced6434577")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545FA54CC0&gt;
+
+    def test_eliminar_proveedor_confirmacion_dialogo(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F534 PRUEBA DE LÍMITES: Manejar diálogo de confirmación
+        """
+&gt;       print("#x1F680 HU-05 Test: Manejar diálogo de confirmación")
+
+tests\test_proveedores\test_proveedores.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Test: Manejar diálogo de confirmación', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_lista_proveedores" time="4.724"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F9E4160&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="577243d5d7deeb48acf9b3219bf01fa1")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545FA54040&gt;
+
+    def test_lista_proveedores(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Verificar lista de proveedores
+        """
+&gt;       print("#x1F680 HU-05 Test: Verificar lista de proveedores")
+
+tests\test_proveedores\test_proveedores.py:259: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Test: Verificar lista de proveedores', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase><testcase classname="tests.test_proveedores.test_proveedores.TestProveedoresHU05" name="test_verificar_proveedor_eliminado" time="4.916"><failure message="UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;">self = &lt;test_proveedores.TestProveedoresHU05 object at 0x000002545F9E4380&gt;
+driver_visible = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="9b9c7cdecac41a670074847e16fa6c7d")&gt;
+base_url = 'http://localhost:5000'
+take_screenshot = &lt;function take_screenshot.&lt;locals&gt;._take_screenshot at 0x000002545FA542C0&gt;
+
+    def test_verificar_proveedor_eliminado(self, driver_visible, base_url, take_screenshot):
+        """
+        #x1F7E2 CAMINO FELIZ: Verificar que el proveedor fue eliminado
+        """
+&gt;       print("#x1F680 HU-05 Test: Verificar proveedor eliminado")
+
+tests\test_proveedores\test_proveedores.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;encodings.cp1252.IncrementalEncoder object at 0x000002545BCB4AD0&gt;
+input = '#x1F680 HU-05 Test: Verificar proveedor eliminado', final = False
+
+    def encode(self, input, final=False):
+&gt;       return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f680' in position 0: character maps to &lt;undefined&gt;
+
+..\..\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py:19: UnicodeEncodeError</failure></testcase></testsuite></testsuites>

@@ -21,14 +21,12 @@ Sistema web para gestionar clientes, categorías y proveedores desarrollado con 
 - Gestión de proveedores (nombre, contacto)
 - Interfaz web responsive con Bootstrap 5
 - Validación de formularios
-- Almacenamiento en memoria (los datos se reinician al cerrar)
 
 ## Estructura del Proyecto
 - app.py: Aplicación principal Flask
 - main.py: Punto de entrada
 - templates/: Plantillas HTML
 - static/: Archivos CSS y JavaScript
-- replit.md: Documentación del proyecto
 
 ## Tecnologías Utilizadas
 - Backend: Flask (Python)
