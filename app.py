@@ -1,6 +1,6 @@
 import os
 import urllib
-from flask import Flask, render_template, request, redirect, url_for, flash, session
+from flask import Flask, render_template, request, redirect, url_for, flash, session, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
@@ -27,21 +27,85 @@ db = SQLAlchemy(app)
 
 # Modelos
 class Usuario(db.Model):
-    __tablename__ = 'Usuarios'
+    __tablename__ = 'usuarios'
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), nullable=False, unique=True)
-    email = db.Column(db.String(120), nullable=False, unique=True)
+    email = db.Column(db.String(120), unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     nombre_completo = db.Column(db.String(100), nullable=False)
-    rol = db.Column(db.String(20), default='usuario')  # admin, usuario
+    telefono = db.Column(db.String(20))
+    rol_id = db.Column(db.Integer, db.ForeignKey('roles.id'))
     activo = db.Column(db.Boolean, default=True)
     fecha_creacion = db.Column(db.DateTime, default=db.func.current_timestamp())
+    ultimo_acceso = db.Column(db.DateTime)
+
+    # Relaciones
+    rol = db.relationship('Rol', backref='usuarios', lazy='joined')
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
+class Rol(db.Model):
+    __tablename__ = 'roles'
+    __table_args__ = {'extend_existing': True}
+    
+    id = db.Column(db.Integer, primary_key=True)
+    nombre = db.Column(db.String(50), unique=True, nullable=False)
+    descripcion = db.Column(db.Text)
+    nivel_acceso = db.Column(db.Integer, default=1)
+    fecha_creacion = db.Column(db.DateTime, default=db.func.current_timestamp())
+    activo = db.Column(db.Boolean, default=True)
+
+class Permiso(db.Model):
+    __tablename__ = 'permisos'
+    __table_args__ = {'extend_existing': True}
+    
+    id = db.Column(db.Integer, primary_key=True)
+    nombre = db.Column(db.String(100), unique=True, nullable=False)
+    descripcion = db.Column(db.Text)
+    modulo = db.Column(db.String(50), nullable=False)
+    accion = db.Column(db.String(50), nullable=False)
+    fecha_creacion = db.Column(db.DateTime, default=db.func.current_timestamp())
+    activo = db.Column(db.Boolean, default=True)
+
+class RolPermiso(db.Model):
+    __tablename__ = 'roles_permisos'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    rol_id = db.Column(db.Integer, db.ForeignKey('roles.id', ondelete='CASCADE'), nullable=False)
+    permiso_id = db.Column(db.Integer, db.ForeignKey('permisos.id', ondelete='CASCADE'), nullable=False)
+    fecha_asignacion = db.Column(db.DateTime, default=db.func.current_timestamp())
+    
+    __table_args__ = (
+        db.UniqueConstraint('rol_id', 'permiso_id'),
+        {'extend_existing': True}
+    )
+
+class SesionUsuario(db.Model):
+    __tablename__ = 'sesiones_usuario'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    usuario_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'), nullable=False)
+    token_sesion = db.Column(db.String(255), unique=True, nullable=False)
+    fecha_inicio = db.Column(db.DateTime, default=db.func.current_timestamp())
+    fecha_expiracion = db.Column(db.DateTime, nullable=False)
+    ip_address = db.Column(db.String(45))
+    user_agent = db.Column(db.Text)
+    activa = db.Column(db.Boolean, default=True)
+
+class AuditoriaUsuario(db.Model):
+    __tablename__ = 'auditoria_usuarios'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    usuario_id = db.Column(db.Integer, db.ForeignKey('usuarios.id'), nullable=False)
+    accion = db.Column(db.String(100), nullable=False)
+    modulo = db.Column(db.String(50), nullable=False)
+    descripcion = db.Column(db.Text)
+    ip_address = db.Column(db.String(45))
+    fecha_accion = db.Column(db.DateTime, default=db.func.current_timestamp())
 
 class Cliente(db.Model):
     __tablename__ = 'Clientes'
@@ -80,7 +144,7 @@ def admin_required(f):
             return redirect(url_for('login'))
         
         user = Usuario.query.get(session['user_id'])
-        if not user or user.rol != 'admin':
+        if not user or (user.rol and user.rol.nombre != 'Administrador'):
             flash('No tienes permisos para acceder a esta página', 'error')
             return redirect(url_for('index'))
         
@@ -89,6 +153,7 @@ def admin_required(f):
 
 # Rutas de autenticación
 @app.route('/login', methods=['GET', 'POST'])
+@app.route('/', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         username = request.form['username']
@@ -100,11 +165,21 @@ def login():
             session['user_id'] = user.id
             session['username'] = user.username
             session['nombre_completo'] = user.nombre_completo
-            session['rol'] = user.rol
+            session['rol'] = user.rol.nombre if user.rol else 'usuario'
+            session['rol_id'] = user.rol.id if user.rol else None
+            
+            # Actualizar último acceso
+            user.ultimo_acceso = db.func.current_timestamp()
+            db.session.commit()
+            
             flash(f'Bienvenido, {user.nombre_completo}!', 'success')
             return redirect(url_for('index'))
+        elif user and not user.activo:
+            flash('Usuario inactivo. Contacta al administrador.', 'error')
+        elif user and not user.check_password(password):
+            flash('Contraseña incorrecta', 'error')
         else:
-            flash('Usuario o contraseña incorrectos', 'error')
+            flash('Usuario no encontrado', 'error')
     
     return render_template('login.html')
 
@@ -137,11 +212,17 @@ def registro():
             return render_template('registro.html')
         
         # Crear nuevo usuario
+        # Buscar el rol 'Usuario' en la base de datos
+        rol_usuario = Rol.query.filter_by(nombre='Usuario').first()
+        if not rol_usuario:
+            flash('Error: Rol de usuario no encontrado. Contacta al administrador.', 'error')
+            return render_template('registro.html')
+        
         nuevo_usuario = Usuario(
             username=username,
             email=email,
             nombre_completo=nombre_completo,
-            rol='usuario'
+            rol_id=rol_usuario.id
         )
         nuevo_usuario.set_password(password)
         
@@ -155,15 +236,20 @@ def registro():
 
 # Rutas CRUD (protegidas con login_required)
 
-@app.route('/')
+@app.route('/dashboard')
 @login_required
 def index():
-    stats = {
-        'clientes': Cliente.query.count(),
-        'categorias': Categoria.query.count(),
-        'proveedores': Proveedor.query.count()
-    }
-    return render_template('index.html', stats=stats)
+    clientes_count = Cliente.query.count()
+    categorias_count = Categoria.query.count()
+    proveedores_count = Proveedor.query.count()
+    usuarios_count = Usuario.query.count()
+    roles_count = Rol.query.count()
+    return render_template('index.html', 
+                         clientes_count=clientes_count,
+                         categorias_count=categorias_count,
+                         proveedores_count=proveedores_count,
+                         usuarios_count=usuarios_count,
+                         roles_count=roles_count)
 
 # ------------------- CLIENTES -------------------
 @app.route('/clientes')
@@ -309,5 +395,190 @@ with app.app_context():
 
 
 # ------------------- RUN -------------------
+# ============================================================================
+# RUTAS PARA GESTIÓN DE USUARIOS
+# ============================================================================
+
+@app.route('/usuarios')
+@login_required
+def usuarios():
+    """Lista todos los usuarios del sistema"""
+    try:
+        usuarios = Usuario.query.all()
+        roles = Rol.query.all()
+        
+        # Contar usuarios activos e inactivos
+        usuarios_activos = sum(1 for u in usuarios if u.activo)
+        usuarios_inactivos = sum(1 for u in usuarios if not u.activo)
+        
+        return render_template('usuarios.html', 
+                             usuarios=usuarios, 
+                             roles=roles,
+                             usuarios_activos=usuarios_activos,
+                             usuarios_inactivos=usuarios_inactivos)
+    except Exception as e:
+        flash(f'Error al cargar usuarios: {str(e)}', 'error')
+        return redirect(url_for('index'))
+
+@app.route('/usuarios/crear', methods=['POST'])
+@login_required
+def crear_usuario():
+    """Crear un nuevo usuario"""
+    try:
+        username = request.form['username']
+        password = request.form['password']
+        nombre_completo = request.form['nombre_completo']
+        email = request.form.get('email') or None
+        telefono = request.form.get('telefono') or None
+        rol_id = request.form['rol_id']
+        
+        # Verificar si el username ya existe
+        if Usuario.query.filter_by(username=username).first():
+            flash('El nombre de usuario ya existe', 'error')
+            return redirect(url_for('usuarios'))
+        
+        # Crear hash de la contraseña
+        password_hash = generate_password_hash(password)
+        
+        # Crear nuevo usuario
+        nuevo_usuario = Usuario(
+            username=username,
+            password_hash=password_hash,
+            nombre_completo=nombre_completo,
+            email=email,
+            telefono=telefono,
+            rol_id=rol_id,
+            activo=True
+        )
+        
+        db.session.add(nuevo_usuario)
+        db.session.commit()
+        
+        flash(f'Usuario "{username}" creado exitosamente', 'success')
+        return redirect(url_for('usuarios'))
+        
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error al crear usuario: {str(e)}', 'error')
+        return redirect(url_for('usuarios'))
+
+@app.route('/usuarios/<int:usuario_id>/editar', methods=['POST'])
+@login_required
+def editar_usuario(usuario_id):
+    """Editar un usuario existente"""
+    try:
+        usuario = Usuario.query.get_or_404(usuario_id)
+        
+        # Actualizar campos
+        usuario.username = request.form['username']
+        usuario.nombre_completo = request.form['nombre_completo']
+        usuario.email = request.form.get('email') or None
+        usuario.telefono = request.form.get('telefono') or None
+        usuario.rol_id = request.form['rol_id']
+        usuario.activo = bool(int(request.form['activo']))
+        
+        # Actualizar contraseña si se proporciona
+        password = request.form.get('password')
+        if password:
+            usuario.password_hash = generate_password_hash(password)
+        
+        db.session.commit()
+        
+        flash(f'Usuario "{usuario.username}" actualizado exitosamente', 'success')
+        return redirect(url_for('usuarios'))
+        
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error al actualizar usuario: {str(e)}', 'error')
+        return redirect(url_for('usuarios'))
+
+@app.route('/usuarios/<int:usuario_id>/toggle', methods=['POST'])
+@login_required
+def toggle_usuario(usuario_id):
+    """Activar/desactivar un usuario"""
+    try:
+        usuario = Usuario.query.get_or_404(usuario_id)
+        
+        # No permitir desactivar el usuario actual
+        if usuario.id == session['user_id']:
+            return jsonify({'success': False, 'message': 'No puedes desactivar tu propia cuenta'})
+        
+        nuevo_estado = request.json.get('activo', False)
+        usuario.activo = bool(nuevo_estado)
+        
+        db.session.commit()
+        
+        accion = 'activado' if nuevo_estado else 'desactivado'
+        return jsonify({'success': True, 'message': f'Usuario {accion} exitosamente'})
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'})
+
+@app.route('/usuarios/<int:usuario_id>/eliminar', methods=['DELETE'])
+@login_required
+def eliminar_usuario(usuario_id):
+    """Eliminar un usuario"""
+    try:
+        usuario = Usuario.query.get_or_404(usuario_id)
+        
+        # No permitir eliminar el usuario actual
+        if usuario.id == session['user_id']:
+            return jsonify({'success': False, 'message': 'No puedes eliminar tu propia cuenta'})
+        
+        username = usuario.username
+        db.session.delete(usuario)
+        db.session.commit()
+        
+        return jsonify({'success': True, 'message': f'Usuario "{username}" eliminado exitosamente'})
+        
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'})
+
+# ============================================================================
+# FUNCIONES AUXILIARES
+# ============================================================================
+
+def verificar_permiso(modulo, accion):
+    """Verifica si el usuario actual tiene permiso para realizar una acción"""
+    if not session.get('user_id'):
+        return False
+    
+    try:
+        usuario = Usuario.query.get(session['user_id'])
+        if not usuario or not usuario.rol:
+            return False
+        
+        # Buscar el permiso específico
+        permiso = Permiso.query.filter_by(
+            modulo=modulo,
+            accion=accion
+        ).first()
+        
+        if not permiso:
+            return False
+        
+        # Verificar si el rol tiene este permiso
+        tiene_permiso = RolPermiso.query.filter_by(
+            rol_id=usuario.rol.id,
+            permiso_id=permiso.id
+        ).first()
+        
+        return tiene_permiso is not None
+        
+    except Exception:
+        return False
+
+def login_required(f):
+    """Decorador para requerir login"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            flash('Debes iniciar sesión para acceder a esta página', 'error')
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
 if __name__ == '__main__':
     app.run(debug=True)

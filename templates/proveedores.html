@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Gestión de Proveedores - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h2 mb-0">
+                <i class="fas fa-truck me-2"></i>Gestión de Proveedores
+            </h1>
+            <p class="text-muted">Administra la información de tus proveedores</p>
+        </div>
+        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#nuevoProveedorModal">
+            <i class="fas fa-plus me-2"></i>Nuevo Proveedor
+        </button>
+    </div>
+</div>
+
+<!-- Tabla de Proveedores -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-list me-2"></i>Lista de Proveedores
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if proveedores %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Contacto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for proveedor in proveedores %}
+                    <tr>
+                        <td>{{ proveedor.id }}</td>
+                        <td>{{ proveedor.nombre }}</td>
+                        <td>{{ proveedor.contacto }}</td>
+                        <td>
+                            <button class="btn btn-warning btn-sm me-1" 
+                                    onclick="editarProveedor({{ proveedor.id }}, '{{ proveedor.nombre }}', '{{ proveedor.contacto }}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" 
+                                    onclick="eliminarProveedor({{ proveedor.id }}, '{{ proveedor.nombre }}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-truck fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No hay proveedores registrados</h5>
+            <p class="text-muted">Comienza agregando tu primer proveedor</p>
+            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#nuevoProveedorModal">
+                <i class="fas fa-plus me-2"></i>Agregar Proveedor
+            </button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Modal Nuevo Proveedor -->
+<div class="modal fade" id="nuevoProveedorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-truck me-2"></i>Nuevo Proveedor
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('crear_proveedor') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre del Proveedor *</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" required>
+                        <div class="form-text">Ingresa el nombre de la empresa o proveedor</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contacto" class="form-label">Información de Contacto *</label>
+                        <textarea class="form-control" id="contacto" name="contacto" rows="3" required 
+                                  placeholder="Dirección, teléfono, email, persona de contacto..."></textarea>
+                        <div class="form-text">Proporciona información detallada de contacto</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-save me-2"></i>Guardar Proveedor
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Proveedor -->
+<div class="modal fade" id="editarProveedorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2"></i>Editar Proveedor
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" id="editarProveedorForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="edit_nombre" class="form-label">Nombre del Proveedor *</label>
+                        <input type="text" class="form-control" id="edit_nombre" name="nombre" required>
+                        <div class="form-text">Modifica el nombre del proveedor</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_contacto" class="form-label">Información de Contacto *</label>
+                        <textarea class="form-control" id="edit_contacto" name="contacto" rows="3" required></textarea>
+                        <div class="form-text">Actualiza la información de contacto</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-save me-2"></i>Actualizar Proveedor
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmar Eliminación -->
+<div class="modal fade" id="eliminarProveedorModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Eliminación
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar al proveedor <strong id="proveedorEliminarNombre"></strong>?</p>
+                <p class="text-danger"><small>Esta acción no se puede deshacer.</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form method="POST" id="eliminarProveedorForm" style="display: inline;">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Eliminar Proveedor
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function editarProveedor(id, nombre, contacto) {
+    document.getElementById('edit_nombre').value = nombre;
+    document.getElementById('edit_contacto').value = contacto;
+    
+    const form = document.getElementById('editarProveedorForm');
+    form.action = `/proveedores/editar/${id}`;
+    
+    new bootstrap.Modal(document.getElementById('editarProveedorModal')).show();
+}
+
+function eliminarProveedor(id, nombre) {
+    document.getElementById('proveedorEliminarNombre').textContent = nombre;
+    
+    const form = document.getElementById('eliminarProveedorForm');
+    form.action = `/proveedores/eliminar/${id}`;
+    
+    new bootstrap.Modal(document.getElementById('eliminarProveedorModal')).show();
+}
+
+// Validación del formulario
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+    });
+});
+</script>
+{% endblock %} 

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simple</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #218838;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test del Sistema de Gestión</h1>
+        
+        <div class="test-section">
+            <h3>✅ Estado de la Aplicación</h3>
+            <p>La aplicación Flask está ejecutándose en segundo plano.</p>
+            <div class="status success">
+                <strong>Estado:</strong> Activa en http://127.0.0.1:5000
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔗 Enlaces de Prueba</h3>
+            <p>Prueba estos enlaces para verificar la funcionalidad:</p>
+            <a href="http://127.0.0.1:5000/login" class="btn" target="_blank">Página de Login</a>
+            <a href="http://127.0.0.1:5000/registro" class="btn" target="_blank">Página de Registro</a>
+            <a href="http://127.0.0.1:5000/dashboard" class="btn" target="_blank">Dashboard (requiere login)</a>
+        </div>
+        
+        <div class="test-section">
+            <h3>📋 Credenciales de Prueba</h3>
+            <p>Usa estas credenciales para probar el sistema:</p>
+            <div class="status success">
+                <strong>Usuario:</strong> admin<br>
+                <strong>Contraseña:</strong> admin123
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Pasos para Probar</h3>
+            <ol>
+                <li>Haz clic en "Página de Login"</li>
+                <li>Ingresa las credenciales: admin / admin123</li>
+                <li>Deberías ser redirigido al dashboard</li>
+                <li>Prueba la navegación entre secciones</li>
+                <li>Prueba crear, editar y eliminar registros</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Si Hay Problemas</h3>
+            <p>Verifica que:</p>
+            <ul>
+                <li>La aplicación esté ejecutándose (python app.py)</li>
+                <li>No haya errores en la consola</li>
+                <li>La base de datos SQL Server esté conectada</li>
+                <li>Los templates estén en el directorio correcto</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html> 
